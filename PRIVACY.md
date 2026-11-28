@@ -1,6 +1,6 @@
 # Privacy Policy — Singh Manga eiei
 
-_Last updated: 2026-11-07_
+_Last updated: 2026-11-29_
 
 Singh Manga eiei is a free, sideloaded manga reader. This describes what the app collects, why,
 who can read it, and how to turn it off or erase it. We collect the minimum needed for the features
@@ -20,6 +20,7 @@ below and never sell data.
 | Trending counter: a series' title, slug and source, plus a +1, once per series per install when you read it | When you read a series | Build the shared popularity list | Shared Firestore collection; not tied to your account |
 | Bug reports you send: device details, Android and app version, your settings, the titles of up to 40 bookmarks and 15 recent history entries, and your note. Crash records the app uploads itself (see below) go to the same place | When you send a report. A crash record is saved on the device when the app crashes and uploaded on a later launch, with no prompt, once the app has an account to send it under | Fix problems | Firestore `bug_reports`, tagged with your anonymous id; read by the project admins |
 | Page images for cloud AI preparation: the original JPEG/PNG/WebP bytes of a page, the target width and AI strength (never source links or cookies) | Only when you turn on **Prepare AI copies in cloud** together with **Enhance pages (AI)** or **Enhance downloaded chapters (AI)**, and never while Incognito is on | Prepare a sharper copy of low-resolution pages on the owner's server instead of this phone's processor/GPU | Owner's server (Amazon Web Services, Sydney, reached through the ngrok tunnel), keyed privately to your Firebase account id and deleted automatically within 24 hours (or sooner when **Delete my cloud data** can reach the server) |
+| go-manga API spillover: the series or chapter API path being loaded (never cookies or personal library data) | Only when go-manga's mobile rate limit is busy (and never while Incognito is on) | Keep go-manga browsing and chapters responsive without tripping Cloudflare 429 limits | Owner's server (Amazon Web Services, Sydney, reached through the ngrok tunnel) checks your Firebase account token, caches public go-manga JSON briefly in memory, and keeps no account-linked reading log |
 
 The contact hashes are **unsalted** SHA-256 of phone numbers. A phone number has few possible values, so
 someone who could read the hashes could recover numbers by guessing them. They are readable only by you
@@ -63,6 +64,7 @@ Turn it on under Settings → Privacy, or for this session only. While it is on:
   (the search itself still works, and the sites it asks still see the words);
 - the Recents preview is blank on Android 13 and later;
 - **Prepare AI copies in cloud** uploads no page images while Incognito is on.
+- go-manga API spillover does not route requests through the owner's server while Incognito is on.
 
 It does **not** cover what you do by hand: bookmarks, chapters you mark read, links you confirm, and downloads
 are saved (and synced) as usual. Local books you import keep their page on this device. The manga sites and
