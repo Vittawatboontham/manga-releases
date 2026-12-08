@@ -1,6 +1,6 @@
 # Privacy Policy — Singh Manga eiei
 
-_Last updated: 2026-11-29_
+_Last updated: 2026-12-08_
 
 Singh Manga eiei is a free, sideloaded manga reader. This describes what the app collects, why,
 who can read it, and how to turn it off or erase it. We collect the minimum needed for the features
@@ -181,7 +181,9 @@ library when you sign in. What differs:
 Google (Firebase Auth, Firestore, Storage, Analytics, Crashlytics, Remote Config, and App Check with Play Integrity,
 which checks that requests come from this app) receives the data above and the technical data any connection
 carries (IP address). The manga source sites you read from see your IP
-address and the pages you load. AniList sees your progress if you connect it, and the web version looks some covers up there by title, and the release year and score of the titles a Release year or AniList score sort or card detail needs while you have one chosen. Amazon Web Services runs the web app's server and, through CloudFront, sees your IP address, browser details and which chapter the web version looks up in its own copy of chapters. Microsoft sees the sign-in if you
+address and the pages you load. Cloudflare and Google (DNS over HTTPS) receive a site's name, with your IP address, only
+when your network's own DNS cannot find it, for example a manga site your internet provider blocks; they never see the
+pages you load. AniList sees your progress if you connect it, and the web version looks some covers up there by title, and the release year and score of the titles a Release year or AniList score sort or card detail needs while you have one chosen. Amazon Web Services runs the web app's server and, through CloudFront, sees your IP address, browser details and which chapter the web version looks up in its own copy of chapters. Microsoft sees the sign-in if you
 sign in with Microsoft. GitHub sees your IP address when the app checks for updates or when you first download the 1.1 MB Thai recognition model in **Read text in a region** (`raw.githubusercontent.com`; recognition itself runs on this device and never uploads page images or recognized text). When you turn on **Prepare AI copies in cloud**, the ngrok tunnel and the owner's server in Sydney receive the page image bytes you ask it to prepare under your Firebase account token.
 
 ## Contact
