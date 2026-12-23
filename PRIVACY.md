@@ -19,8 +19,8 @@ below and never sell data.
 | Series catalogue: the title, source, slug, cover link and cover image of series the app shows you | As you browse | Keep browsing working when a source site is down | Shared Firestore/Storage catalogue; not tied to your account |
 | Trending counter: a series' title, slug and source, plus a +1, once per series per install when you read it | When you read a series | Build the shared popularity list | Shared Firestore collection; not tied to your account |
 | Bug reports you send: device details, Android and app version, your settings, the titles of up to 40 bookmarks and 15 recent history entries, and your note. Crash records the app uploads itself (see below) go to the same place | When you send a report. A crash record is saved on the device when the app crashes and uploaded on a later launch, with no prompt, once the app has an account to send it under | Fix problems | Firestore `bug_reports`, tagged with your anonymous id; read by the project admins |
-| Page images for cloud AI preparation: the original JPEG/PNG/WebP bytes of a page, the target width and AI strength (never source links or cookies) | Only when you turn on **Prepare AI copies in cloud** together with **Enhance pages (AI)** or **Enhance downloaded chapters (AI)**, and never while Incognito is on | Prepare a sharper copy of low-resolution pages on the owner's server instead of this phone's processor/GPU | Owner's server (Amazon Web Services, Sydney, reached through the ngrok tunnel), keyed privately to your Firebase account id and deleted automatically within 24 hours (or sooner when **Delete my cloud data** can reach the server) |
-| go-manga API spillover: the series or chapter API path being loaded (never cookies or personal library data) | Only when go-manga's mobile rate limit is busy (and never while Incognito is on) | Keep go-manga browsing and chapters responsive without tripping Cloudflare 429 limits | Owner's server (Amazon Web Services, Sydney, reached through the ngrok tunnel) checks your Firebase account token, caches public go-manga JSON briefly in memory, and keeps no account-linked reading log |
+| Page images for cloud AI preparation: the original JPEG/PNG/WebP bytes of a page, the target width and AI strength (never source links or cookies) | Only when you turn on **Prepare AI copies in cloud** together with **Enhance pages (AI)** or **Enhance downloaded chapters (AI)**, and never while Incognito is on | Prepare a sharper copy of low-resolution pages on the owner's server instead of this phone's processor/GPU | Owner's server (Amazon Web Services, Sydney, reached through Tailscale Funnel), keyed privately to your Firebase account id and deleted automatically within 24 hours (or sooner when **Delete my cloud data** can reach the server) |
+| go-manga API spillover: the series or chapter API path being loaded (never cookies or personal library data) | Only when go-manga's mobile rate limit is busy (and never while Incognito is on) | Keep go-manga browsing and chapters responsive without tripping Cloudflare 429 limits | Owner's server (Amazon Web Services, Sydney, reached through Tailscale Funnel) checks your Firebase account token, caches public go-manga JSON briefly in memory, and keeps no account-linked reading log |
 
 The contact hashes are **unsalted** SHA-256 of phone numbers. A phone number has few possible values, so
 someone who could read the hashes could recover numbers by guessing them. They are readable only by you
@@ -113,7 +113,7 @@ library when you sign in. What differs:
 
 - **Not signed in:** nothing about you reaches your account. Your library (bookmarks, history, read chapters, ratings and
   notes, shelves) stays in this browser's storage (IndexedDB); clearing the site's data erases it. The browser still talks to
-  the host of the web app (a server the owner rents from Amazon Web Services in Sydney, Australia, reached through an ngrok tunnel; ngrok and that server see your IP address and the pages you request), to Google (Firebase Remote
+  the host of the web app (a server the owner rents from Amazon Web Services in Sydney, Australia, reached through Tailscale Funnel; Tailscale and that server see your IP address and the pages you request), to Google (Firebase Remote
   Config, to learn about maintenance and paused sources, which sends a Firebase installation id and your IP address; and
   Firebase Storage for cover images, which sees your IP address) and to the manga sites you read from, which see your IP
   address and the pages you load, as in the app (except for the sources read through the relay, described in the next item). On phones and in Safari, the page also loads Google's sign-in script
@@ -123,7 +123,7 @@ library when you sign in. What differs:
   zen-manga, kingsmanga, whytoon, bully-manga, manga-lc, oremanga and niceoppai (their lists, searches, series and chapter pages), and for the lists and
   series pages (covers, genres and status) of up-manga, slow-manga, sing-manga, flash-manga and mangakimi, your browser asks
   a small program on that server, the relay, to fetch the page. Those sources then see that server's IP address (an AWS
-  address), not yours, and no Origin header from your browser; the owner's server, and the ngrok tunnel in front of it, handle the
+  address), not yours, and no Origin header from your browser; the owner's server, and Tailscale Funnel in front of it, handle the
   addresses you open and what you search on them. The relay keeps a copy of each source page for up to 10 minutes and sets no
   cookies. go-manga, and the searches, chapter lists and chapter pages of the other five, go straight from your browser to
   the source, which sees your IP address. Page images, and covers that come from a source, load straight from the source
@@ -147,7 +147,7 @@ library when you sign in. What differs:
   Referer). If there is a copy, the page images load from CloudFront instead of the source. If there is none, the
   chapter loads from the source as above, and your browser sends the web app the chapter's id and its post id or its
   address on the source, for the chapter you open and for the next one when it is fetched ahead (not with the browser's
-  Data Saver or the web's own Save data switch on); the ngrok tunnel carries that request too. The owner's server then
+  Data Saver or the web's own Save data switch on); Tailscale Funnel carries that request too. The owner's server then
   reads that chapter from the source itself, more than once: it waits until the chapter is a day old (for speed-manga,
   zen-manga, dark-manga, nano-manga, kingsmanga and bully-manga, until a day after its first read) and reads it again
   just before it keeps the copy. It downloads the page images the source lists for it, a few at a time, and stores them
@@ -184,7 +184,7 @@ carries (IP address). The manga source sites you read from see your IP
 address and the pages you load. Cloudflare and Google (DNS over HTTPS) receive a site's name, with your IP address, only
 when your network's own DNS cannot find it, for example a manga site your internet provider blocks; they never see the
 pages you load. AniList sees your progress if you connect it, and the web version looks some covers up there by title, and the release year and score of the titles a Release year or AniList score sort or card detail needs while you have one chosen. Amazon Web Services runs the web app's server and, through CloudFront, sees your IP address, browser details and which chapter the web version looks up in its own copy of chapters. Microsoft sees the sign-in if you
-sign in with Microsoft. GitHub sees your IP address when the app checks for updates or when you first download the 1.1 MB Thai recognition model in **Read text in a region** (`raw.githubusercontent.com`; recognition itself runs on this device and never uploads page images or recognized text). When you turn on **Prepare AI copies in cloud**, the ngrok tunnel and the owner's server in Sydney receive the page image bytes you ask it to prepare under your Firebase account token.
+sign in with Microsoft. GitHub sees your IP address when the app checks for updates or when you first download the 1.1 MB Thai recognition model in **Read text in a region** (`raw.githubusercontent.com`; recognition itself runs on this device and never uploads page images or recognized text). When you turn on **Prepare AI copies in cloud**, Tailscale Funnel and the owner's server in Sydney receive the page image bytes you ask it to prepare under your Firebase account token.
 
 ## Contact
 
